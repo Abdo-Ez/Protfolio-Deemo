@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقع بورتفوليو — Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   CONFIG — عدّل القيم في السكريبت تحت (نهاية الملف) مش هنا
+   ============================================================ */
+
+:root{
+  --bg: #0E1116;
+  --sheet: #12161D;
+  --line: #1E2733;
+  --blue: #6FA8D6;
+  --blue-dim: #3E5A72;
+  --amber: #E3A542;
+  --text: #E7E5DF;
+  --text-dim: #8A93A0;
+  --mono: 'JetBrains Mono', monospace;
+  --disp: 'Space Grotesk', sans-serif;
+  --body: 'Tajawal', 'Inter', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  line-height:1.6;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:48px 48px;
+  background-position:-1px -1px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+
+::selection{background:var(--amber); color:#0E1116;}
+
+a{color:inherit; text-decoration:none;}
+
+/* ---------- title block (signature element) ---------- */
+.titleblock{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:100;
+  background:rgba(14,17,22,0.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.titleblock-inner{
+  max-width:1100px;
+  margin:0 auto;
+  padding:14px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.tb-name{
+  font-family:var(--disp);
+  font-weight:700;
+  font-size:1.05rem;
+  letter-spacing:0.02em;
+}
+.tb-name span{color:var(--amber);}
+.tb-nav{
+  display:flex;
+  gap:28px;
+  font-family:var(--mono);
+  font-size:0.8rem;
+  color:var(--text-dim);
+}
+.tb-nav a{transition:color 0.2s;}
+.tb-nav a:hover{color:var(--blue);}
+.tb-meta{
+  font-family:var(--mono);
+  font-size:0.72rem;
+  color:var(--text-dim);
+  display:flex;
+  gap:12px;
+}
+@media(max-width:720px){
+  .tb-nav, .tb-meta{display:none;}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding:90px 24px 60px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-inner{
+  max-width:1100px;
+  margin:0 auto;
+  width:100%;
+  display:grid;
+  grid-template-columns:1.3fr 0.7fr;
+  gap:40px;
+  align-items:center;
+}
+@media(max-width:860px){
+  .hero-inner{grid-template-columns:1fr;}
+}
+.hero-eyebrow{
+  font-family:var(--mono);
+  font-size:0.78rem;
+  color:var(--blue);
+  letter-spacing:0.15em;
+  margin-bottom:18px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.hero-eyebrow::before{
+  content:'';
+  width:8px; height:8px;
+  background:var(--amber);
+  display:inline-block;
+  animation:blink 2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+.hero h1{
+  font-family:var(--disp);
+  font-weight:700;
+  font-size:clamp(2.4rem, 5.5vw, 4.2rem);
+  line-height:1.08;
+  margin-bottom:20px;
+}
+.hero h1 .accent{color:var(--blue);}
+
+.hero-role{
+  font-family:var(--mono);
+  font-size:1.05rem;
+  color:var(--text-dim);
+  margin-bottom:24px;
+}
+.hero-bio{
+  max-width:520px;
+  color:var(--text-dim);
+  font-size:1rem;
+  margin-bottom:32px;
+}
+.hero-actions{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.btn{
+  font-family:var(--mono);
+  font-size:0.85rem;
+  padding:13px 26px;
+  border:1px solid var(--blue);
+  color:var(--blue);
+  background:transparent;
+  cursor:pointer;
+  transition:all 0.25s;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.btn:hover{background:var(--blue); color:#0E1116;}
+.btn.primary{background:var(--amber); border-color:var(--amber); color:#0E1116;}
+.btn.primary:hover{opacity:0.85; background:var(--amber);}
+
+/* schematic panel */
+.hero-panel{
+  border:1px solid var(--line);
+  background:var(--sheet);
+  padding:22px;
+  position:relative;
+}
+.hero-panel::before{
+  content:'01';
+  position:absolute;
+  top:-1px; right:-1px;
+  background:var(--amber);
+  color:#0E1116;
+  font-family:var(--mono);
+  font-size:0.7rem;
+  padding:3px 8px;
+  font-weight:700;
+}
+.panel-label{
+  font-family:var(--mono);
+  font-size:0.7rem;
+  color:var(--text-dim);
+  letter-spacing:0.1em;
+  margin-bottom:14px;
+  border-bottom:1px dashed var(--line);
+  padding-bottom:10px;
+}
+.stat-row{
+  display:flex;
+  justify-content:space-between;
+  padding:9px 0;
+  border-bottom:1px solid var(--line);
+  font-family:var(--mono);
+  font-size:0.85rem;
+}
+.stat-row:last-child{border-bottom:none;}
+.stat-row .val{color:var(--blue);}
+
+/* ---------- section shell ---------- */
+.section{
+  max-width:1100px;
+  margin:0 auto;
+  padding:80px 24px;
+}
+.section-head{
+  display:flex;
+  align-items:baseline;
+  gap:16px;
+  margin-bottom:44px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:16px;
+}
+.section-num{
+  font-family:var(--mono);
+  color:var(--amber);
+  font-size:0.9rem;
+}
+.section-title{
+  font-family:var(--disp);
+  font-weight:600;
+  font-size:1.8rem;
+}
+.section-sub{
+  font-family:var(--mono);
+  font-size:0.75rem;
+  color:var(--text-dim);
+  margin-inline-start:auto;
+}
+@media(max-width:600px){
+  .section-sub{display:none;}
+}
+
+/* ---------- about / skills ---------- */
+.about-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:50px;
+}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr;}}
+.about-text p{color:var(--text-dim); margin-bottom:16px;}
+.skills-list{display:flex; flex-direction:column; gap:0;}
+.skill-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+  font-family:var(--mono);
+  font-size:0.85rem;
+}
+.skill-bar{
+  width:110px;
+  height:4px;
+  background:var(--line);
+  position:relative;
+}
+.skill-bar span{
+  position:absolute; inset:0;
+  background:var(--blue);
+}
+
+/* ---------- projects ---------- */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+.project-card{
+  background:var(--sheet);
+  padding:28px;
+  transition:background 0.25s;
+  position:relative;
+}
+.project-card:hover{background:#161C25;}
+.project-idx{
+  font-family:var(--mono);
+  font-size:0.7rem;
+  color:var(--amber);
+  margin-bottom:12px;
+}
+.project-card h3{
+  font-family:var(--disp);
+  font-size:1.15rem;
+  margin-bottom:10px;
+}
+.project-card p{
+  color:var(--text-dim);
+  font-size:0.88rem;
+  margin-bottom:16px;
+}
+.project-tags{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.tag{
+  font-family:var(--mono);
+  font-size:0.68rem;
+  color:var(--blue);
+  border:1px solid var(--blue-dim);
+  padding:3px 8px;
+}
+.project-link{
+  font-family:var(--mono);
+  font-size:0.8rem;
+  color:var(--amber);
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+
+/* ---------- contact ---------- */
+.contact-panel{
+  border:1px solid var(--line);
+  background:var(--sheet);
+  padding:44px;
+  text-align:center;
+  position:relative;
+}
+.contact-panel h2{
+  font-family:var(--disp);
+  font-size:1.9rem;
+  margin-bottom:14px;
+}
+.contact-panel p{
+  color:var(--text-dim);
+  margin-bottom:28px;
+}
+.contact-links{
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+footer{
+  text-align:center;
+  padding:30px 24px 40px;
+  font-family:var(--mono);
+  font-size:0.7rem;
+  color:var(--text-dim);
+}
+</style>
+</head>
+<body>
+
+<header class="titleblock">
+  <div class="titleblock-inner">
+    <div class="tb-name" id="tb-name">الاسم<span>.</span></div>
+    <nav class="tb-nav">
+      <a href="#about">نبذة</a>
+      <a href="#skills">المهارات</a>
+      <a href="#projects">المشاريع</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div class="tb-meta" id="tb-meta"></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow" id="hero-eyebrow">متاح للعمل</div>
+      <h1 id="hero-title">مرحبًا، أنا <span class="accent" id="hero-name">الاسم</span></h1>
+      <div class="hero-role" id="hero-role">اللقب الوظيفي</div>
+      <p class="hero-bio" id="hero-bio">نبذة قصيرة تظهر هنا.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#projects">شوف شغلي</a>
+        <a class="btn" href="#contact">تواصل معايا</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="panel-label">لوحة البيانات</div>
+      <div id="stats"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <h2 class="section-title">نبذة عني</h2>
+    <span class="section-sub">ABOUT</span>
+  </div>
+  <div class="about-grid">
+    <div class="about-text" id="about-text"></div>
+    <div>
+      <div class="panel-label">المهارات الأساسية</div>
+      <div class="skills-list" id="skills-list"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <h2 class="section-title">المشاريع</h2>
+    <span class="section-sub">PROJECTS</span>
+  </div>
+  <div class="projects-grid" id="projects-grid"></div>
+</section>
+
+<section class="section" id="contact">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <h2 class="section-title">تواصل</h2>
+    <span class="section-sub">CONTACT</span>
+  </div>
+  <div class="contact-panel">
+    <h2 id="contact-title">يلا نتكلم</h2>
+    <p id="contact-text">جاهز أشتغل على فكرتك القادمة.</p>
+    <div class="contact-links" id="contact-links"></div>
+  </div>
+</section>
+
+<footer id="footer-text"></footer>
+
+<script>
+/* ============================================================
+   CONFIG — ده المكان الوحيد اللي محتاج تعدل فيه لكل عميل
+   ============================================================ */
+const CONFIG = {
+  name: "عبدالرحمن عز رضوان",
+  role: "مطور واجهات أمامية | AI Engineer",
+  available: "متاح لمشاريع جديدة",
+  bio: "بصمم وأبرمج مواقع وحلول تقنية بتركيز على الأداء والبساطة. شغال بلغات ولغات برمجة متعددة وبحب أحول الأفكار لمنتجات فعلية.",
+  aboutParagraphs: [
+    "طالب في مجال الذكاء الاصطناعي، بشتغل على مشاريع بتجمع بين البرمجة والهاردوير زي أنظمة الروبوتات والتتبع الذاتي.",
+    "بؤمن إن أي فكرة بسيطة لو اتنفذت صح بتفرق أوي. بحب أشتغل على تفاصيل الأداء والتصميم مع بعض."
+  ],
+  stats: [
+    {label:"سنوات خبرة", value:"3+"},
+    {label:"مشاريع منجزة", value:"12"},
+    {label:"لغات برمجة", value:"Python / C / JS"}
+  ],
+  skills: [
+    {name:"Python", level:90},
+    {name:"HTML / CSS / JS", level:85},
+    {name:"Arduino / C", level:80},
+    {name:"تصميم واجهات", level:75}
+  ],
+  projects: [
+    {
+      title: "نظام روبوت ذاتي التتبع",
+      desc: "روبوت بيرسم خريطة للمكان اللي بيتحرك فيه باستخدام حساسات وبرمجة SLAM مبسطة.",
+      tags: ["Arduino","Python","Flask"],
+      link: "#"
+    },
+    {
+      title: "منصة تسوق إلكتروني",
+      desc: "متجر إلكتروني بواجهة عربية كاملة مع وضع ليلي وربط بـ API خارجي للمنتجات.",
+      tags: ["HTML","CSS","JS"],
+      link: "#"
+    },
+    {
+      title: "موقع بورتفوليو تفاعلي",
+      desc: "موقع شخصي بتصميم مميز يعرض المهارات والمشاريع بطريقة بصرية جذابة.",
+      tags: ["Design","Frontend"],
+      link: "#"
+    }
+  ],
+  contact: {
+    title: "يلا نتكلم",
+    text: "جاهز أشتغل على فكرتك القادمة، ابعتلي رسالة.",
+    links: [
+      {label:"واتساب", href:"https://wa.me/201274494148"},
+      {label:"إيميل", href:"mailto:abdoezzradwan6@gmail.com"},
+      {label:"لينكدإن", href:"#"},
+      {label:"جيت هاب", href:"#"}
+    ]
+  },
+  footer: "© 2026 — تصميم وبرمجة"
+};
+
+/* ============================================================
+   RENDER — مفيش داعي تلمس الجزء ده
+   ============================================================ */
+document.getElementById('tb-name').innerHTML = CONFIG.name.split(' ')[0] + '<span>.</span>';
+document.getElementById('tb-meta').textContent = 'REV. 01  —  ' + new Date().getFullYear();
+document.getElementById('hero-eyebrow').textContent = CONFIG.available;
+document.getElementById('hero-name').textContent = CONFIG.name;
+document.getElementById('hero-role').textContent = CONFIG.role;
+document.getElementById('hero-bio').textContent = CONFIG.bio;
+
+document.getElementById('stats').innerHTML = CONFIG.stats.map(s =>
+  `<div class="stat-row"><span>${s.label}</span><span class="val">${s.value}</span></div>`
+).join('');
+
+document.getElementById('about-text').innerHTML = CONFIG.aboutParagraphs.map(p => `<p>${p}</p>`).join('');
+
+document.getElementById('skills-list').innerHTML = CONFIG.skills.map(s =>
+  `<div class="skill-item">
+     <span>${s.name}</span>
+     <div class="skill-bar"><span style="width:${s.level}%"></span></div>
+   </div>`
+).join('');
+
+document.getElementById('projects-grid').innerHTML = CONFIG.projects.map((p,i) =>
+  `<div class="project-card">
+     <div class="project-idx">0${i+1}</div>
+     <h3>${p.title}</h3>
+     <p>${p.desc}</p>
+     <div class="project-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+     <a class="project-link" href="${p.link}">شوف التفاصيل ←</a>
+   </div>`
+).join('');
+
+document.getElementById('contact-title').textContent = CONFIG.contact.title;
+document.getElementById('contact-text').textContent = CONFIG.contact.text;
+document.getElementById('contact-links').innerHTML = CONFIG.contact.links.map(l =>
+  `<a class="btn" href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`
+).join('');
+
+document.getElementById('footer-text').textContent = CONFIG.footer;
+</script>
+
+</body>
+</html>
